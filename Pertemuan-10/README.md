@@ -1,0 +1,12 @@
+# PRAKTIKUM 10
+## Binary Search Tree (BST) Kustom dan Konsep Balanced Trees
+Nama  : [Aurel Louise Zafina]
+NIM   : [250403010043]
+Kelas : [A]
+Mata Kuliah: INF105 - Struktur Data
+1. Mengapa operasi inorder_traversal() pada struktur Binary Search Tree selalu menghasilkan urutan elemen dari kecil ke besar (ascending)?
+ Jawab: Binary Search Tree memiliki aturan bahwa seluruh simpul pada subtree kiri harus memiliki nilai lebih kecil dari nilai root, sedangkan seluruh simpul pada subtree kanan harus memiliki nilai lebih besar dari nilai root. Inorder Traversal menggunakan urutan Left-Node-Right, yaitu mengunjungi subtree kiri, kemudian root, dan terakhir subtree kanan. Dengan aturan tersebut, setiap nilai yang lebih kecil akan dikunjungi terlebih dahulu sebelum nilai root, kemudian dilanjutkan dengan nilai yang lebih besar.
+2. Pada Kasus 3 (penghapusan simpul dengan 2 anak), selain menggunakan In-Order Successor (nilai terkecil di subtree kanan), kita juga dapat menggunakan In-Order Predecessor. Di manakah letak In-Order Predecessor tersebut dan mengapa penggantian dengan salah satu dari keduanya tetap menjaga properti validitas BST?
+ Jawab: In-Order Predecessor merupakan node dengan nilai terbesar pada subtree kiri dari node yang akan dihapus. Cara mencarinya adalah dengan masuk ke bagian kiri, kemudian bergerak terus ke kanan sampai menemukan node paling ujung. Penggantian menggunakan In-Order Predecessor atau In-Order Successor tetap menjaga aturan BST karena keduanya memiliki nilai yang sesuai dengan posisi penggantinya. Predecessor merupakan nilai terbesar di bagian kiri, sedangkan Successor merupakan nilai terkecil di bagian kanan. Dengan demikian, susunan BST tetap benar setelah proses penghapusan.
+3. Jelaskan mengapa pustaka standar modern seperti std::map di C++ dan TreeMap di Java lebih memilih menggunakan Red-Black Tree dibandingkan AVL Tree untuk struktur penyimpanan key-value umum, meskipun pencarian pada AVL Tree sedikit lebih cepat!
+Jawab: Red-Black Tree lebih dipilih daripada AVL Tree karena lebih fleksibel dalam mengatur keseimbangan pohon. Meskipun AVL Tree sedikit lebih cepat dalam pencarian data, AVL Tree lebih sering membutuhkan rotasi saat ada penambahan atau penghapusan data. Sedangkan Red-Black Tree dapat menangani pencarian, penambahan, dan penghapusan data dengan cukup cepat.
