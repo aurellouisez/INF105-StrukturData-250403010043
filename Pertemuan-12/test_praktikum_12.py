@@ -29,5 +29,20 @@ class TestHeapAndPriorityQueue(unittest.TestCase):
         self.assertEqual(pq.get_highest_priority_task(), (1, "Memory Fault"))
         self.assertEqual(pq.get_highest_priority_task(), (2, "Render UI"))
         self.assertEqual(pq.get_highest_priority_task(), (3, "Compile"))
+    def test_peek_next_patient(self):
+        pq = TaskPriorityQueue()
+        pq.insert_task(3, "Andi")
+        pq.insert_task(1, "Citra")
+        pq.insert_task(1, "Fajar")
+
+        self.assertEqual(
+            pq.peek_next_patient(),
+            (1, "Citra")
+        )
+
+        self.assertEqual(
+            pq.get_highest_priority_task(),
+            (1, "Citra")
+        )
 if __name__ == '__main__':
     unittest.main()

@@ -126,6 +126,14 @@ tinggi)."""
             raise IndexError("Antrean tugas kosong!")
         priority, _, task_name = self._heap.extract_min()
         return (priority, task_name)
+    def peek_next_patient(self):
+# Studi Kasus: Antrean pasien IGD menggunakan MinHeap dengan prioritas (angka kecil = lebih kritis).
+        """Melihat pasien paling kritis tanpa menghapusnya."""
+        if self.is_empty():
+            raise IndexError("Antrean pasien kosong!")
+
+        priority, _, patient_name = self._heap.peek()
+        return (priority, patient_name)
     
 if __name__ == "__main__":
     print("=== PENGUJIAN TUGAS 1: MIN HEAP ===")
@@ -179,3 +187,23 @@ if __name__ == "__main__":
 
     while not pq.is_empty():
         print(pq.get_highest_priority_task())
+# Penggunaan ADT Priority Queue untuk antrean pasien IGD
+if __name__ == "__main__":
+    pq = TaskPriorityQueue()
+    # Memasukkan 6 pasien ke antrean IGD
+    pq.insert_task(3, "Andi - Demam Tinggi")
+    pq.insert_task(5, "Budi - Flu Ringan")
+    pq.insert_task(1, "Citra - Serangan Jantung")
+    pq.insert_task(2, "Deni - Patah Tulang")
+    pq.insert_task(4, "Eka - Luka Ringan")
+    pq.insert_task(1, "Fajar - Sesak Napas Berat")
+
+    # Menampilkan isi antrean
+    print("Antrean Pasien IGD")
+    print("Pasien berikutnya:", pq.peek_next_patient())
+
+    # Mengeluarkan pasien berdasarkan prioritas
+    print("\nUrutan Pasien yang Dilayani:")
+    while not pq.is_empty():
+        priority, patient_name = pq.get_highest_priority_task()
+        print(f"Level {priority} - {patient_name}")
